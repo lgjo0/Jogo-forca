@@ -1,0 +1,299 @@
+* {
+    box-sizing: border-box;
+}
+
+body{ /* Configurações da página */
+    font-family: 'VT323', courier; /* Define a fonte utilizada no site */
+    margin: 0; /* Remove a margem padrão do navegador */
+    min-height: 100vh;  /* Faz o corpo ocupar toda a altura da tela */
+    background-size: cover; /* Faz a imagem cobrir toda a tela */
+    background-position: center; /* Centraliza a imagem de fundo */
+    display: flex;/*organizar os elementos que estão dentro da div. Ele facilita posicionar e alinhar os elementos*/
+    flex-direction: column; /* Organiza os elementos em coluna */
+    align-items: center;/* Centraliza os elementos na horizontal */
+    padding: 20px;
+}
+
+h1{
+    text-align: center; /* Centraliza o título */
+    margin-bottom: 20px; /* Espaçamento abaixo do título */
+    color: white; /* Cor do título */
+    font-size: 40px; /* Tamanho da fonte do título */
+}
+
+#jogo{
+    background-image: url(imagens/fundo.png);/* Define a imagem de fundo */
+}
+
+#inicio{
+    background-image: url(imagens/logo-jogo.png);/* Define a imagem de fundo */
+}
+
+#game{ /* Caixa principal do jogo */
+    background: #ffa4dd; 
+    padding: 20px; /* Espaçamento interno */
+    border-radius: 0px; /* Remove arredondamento para efeito pixelado */
+    border: 8px solid #f34b99; /* Borda grossa pixelada */
+    box-shadow: 
+        12px 12px 0px rgba(0, 0, 0, 0.4),
+        24px 24px 0px rgba(0, 0, 0, 0.2);
+    display: grid; /* Organiza os lados do jogo em colunas */
+    grid-template-columns: 1fr 1fr; /* Divide o espaço em duas colunas */
+    align-items: center;/* Centraliza os elementos na vertical */
+    gap: 30px; /* Espaço entre os elementos */
+    text-align: center;  /* Centraliza os textos */
+    font-size: 27px; /* Tamanho da fonte */
+    width: min(1000px, 100%); /* Largura responsiva da caixa */
+    min-height: 550px; /* Altura mínima da caixa */
+    color: white; /* Cor do texto */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#esquerda, #direita {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#forca{ /* Imagem da forca */
+    width: 250px;  /* Define a largura da imagem */
+    max-width: 100%;
+    text-align: center; /* Centraliza o conteúdo */
+    align-items: center; /* Alinhamento dos elementos central */
+}
+
+#palavra{ /* Palavra escondida */
+    font-size: 32px; /* Tamanho da fonte */
+    letter-spacing: 8px;  /* Espaçamento entre as letras */
+    text-align: center; /* Centraliza o texto */
+    text-transform: uppercase; /* Deixa todas as letras maiúsculas */
+    margin: 10px 0;
+}
+
+#teclado{/* Área onde ficam os botões das letras */
+    display: grid; /*para organizar os botões */
+    grid-template-areas:
+        "a b c d e f g h"
+        "i j k l m n o p"
+        ". q r s t u v ."
+        ". . w x y z . .";
+    gap: 6px; /* Espaçamento entre os botões */
+    justify-content: center; /* Centraliza o teclado */
+    width: 100%;
+    max-width: 380px; /* Limita a largura do teclado */
+}
+
+#logo2{
+    width: 200px; /* Define a largura da imagem */
+    max-width: 100%; /* Garante que a imagem não ultrapasse a largura do contêiner */
+    margin-bottom: 20px; /* Espaçamento abaixo da imagem */
+}
+
+#teclado button:nth-child(1) { grid-area: a; }
+#teclado button:nth-child(2) { grid-area: b; }
+#teclado button:nth-child(3) { grid-area: c; }
+#teclado button:nth-child(4) { grid-area: d; }
+#teclado button:nth-child(5) { grid-area: e; }
+#teclado button:nth-child(6) { grid-area: f; }
+#teclado button:nth-child(7) { grid-area: g; }
+#teclado button:nth-child(8) { grid-area: h; }
+#teclado button:nth-child(9) { grid-area: i; }
+#teclado button:nth-child(10) { grid-area: j; }
+#teclado button:nth-child(11) { grid-area: k; }
+#teclado button:nth-child(12) { grid-area: l; }
+#teclado button:nth-child(13) { grid-area: m; }
+#teclado button:nth-child(14) { grid-area: n; }
+#teclado button:nth-child(15) { grid-area: o; }
+#teclado button:nth-child(16) { grid-area: p; }
+#teclado button:nth-child(17) { grid-area: q; }
+#teclado button:nth-child(18) { grid-area: r; }
+#teclado button:nth-child(19) { grid-area: s; }
+#teclado button:nth-child(20) { grid-area: t; }
+#teclado button:nth-child(21) { grid-area: u; }
+#teclado button:nth-child(22) { grid-area: v; }
+#teclado button:nth-child(23) { grid-area: w; }
+#teclado button:nth-child(24) { grid-area: x; }
+#teclado button:nth-child(25) { grid-area: y; }
+#teclado button:nth-child(26) { grid-area: z; }
+
+
+button{ /* Configuração de todos os botões */
+    font-family: 'VT323', courier;
+    width: 44px; /* Largura do botão */
+    height: 44px; /* Altura do botão */
+    font-size: 22px; /* Tamanho da letra */
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+    background-color: #ff4897;
+    color: #ffffff;
+    border: 4px solid #cd3476; /* Remove a borda padrão */
+    border-radius: 0px; /* Remove o arredondamento */
+    box-shadow: 
+        4px 4px 0px #000000,
+        8px 8px 0px rgba(0, 0, 0, 0.2);
+    transform: translate(0, 0);
+    transition: all 0.05s;
+    text-shadow: 2px 2px 0px #000000;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+button:hover {
+    background-color: #ff6ead;
+    box-shadow: 
+        2px 2px 0px #000000,
+        4px 4px 0px rgba(0, 0, 0, 0.2);
+    transform: translate(2px, 2px);
+}
+
+button:active {
+    box-shadow: 0px 0px 0px #000000;
+    transform: translate(4px, 4px);
+}
+
+button:disabled {
+    opacity: 0.45; /* Deixa o botão mais apagado */
+    cursor: default; /* Remove a mãozinha de clique */
+    background-color: #db81a8; /* Cor mais neutra para botão desabilitado */
+    color: rgb(220, 220, 220); /* Cor da letra mais apagada */
+}
+
+
+.btn-pixelado {
+    font-family: 'VT323', courier;
+    font-size: 30px;
+    padding: 20px 120px;
+    background-color: #ff4897;
+    color: #ffffff;
+    border: 4px solid #cd3476;
+    cursor: pointer;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    box-shadow: 
+        4px 4px 0px #000000,
+        8px 8px 0px rgba(0, 0, 0, 0.2);
+    transform: translate(0, 0);
+    transition: all 0.05s;
+    text-shadow: 2px 2px 0px #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    height: 44px;
+    line-height: 1;
+}
+
+.btn-pixelado:hover {
+    background-color: #ff6ead;
+    box-shadow: 
+        2px 2px 0px #000000,
+        4px 4px 0px rgba(0, 0, 0, 0.2);
+    transform: translate(2px, 2px);
+}
+
+.btn-pixelado:active {
+    box-shadow: 0px 0px 0px #000000;
+    transform: translate(4px, 4px);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 50%;
+    flex: 1;
+    padding-bottom: 150px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #ffa4dd;
+    padding: 40px;
+    border: 8px solid #f34b99;
+    border-radius: 0px;
+    box-shadow: 
+        12px 12px 0px rgba(0, 0, 0, 0.4),
+        24px 24px 0px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: white;
+    font-family: 'VT323', courier;
+    font-size: 24px;
+    position: relative;
+    max-width: 400px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.modal-content h2 {
+    font-size: 32px;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+.modal-content p {
+    font-size: 18px;
+    margin: 0 0 30px 0;
+    text-shadow: 1px 1px 0px #000000;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background-color: #ff4897;
+    border: 4px solid #cd3476;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background-color: #ff6ead;
+}
+
+.btn-modal {
+    background-color: #ff4897;
+    color: white;
+    border: 4px solid #cd3476;
+    padding: 12px 24px;
+    font-family: 'VT323', courier;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 
+        4px 4px 0px #000000,
+        8px 8px 0px rgba(0, 0, 0, 0.2);
+    transition: all 0.05s;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+.btn-modal:hover {
+    background-color: #ff6ead;
+    box-shadow: 
+        2px 2px 0px #000000,
+        4px 4px 0px rgba(0, 0, 0, 0.2);
+    transform: translate(2px, 2px);
+}
+
+.btn-modal:active {
+    box-shadow: 0px 0px 0px #000000;
+    transform: translate(4px, 4px);
+}

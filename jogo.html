@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Informa ao navegador que o documento está em HTML5 -->
+
+<!-- Início do documento HTML e define o idioma como português do Brasil -->
+<html lang="pt-br">
+
+<!-- Cabeçalho da página (informações que não aparecem diretamente na tela) -->
+<head>
+
+<!-- Define a codificação UTF-8 para aceitar caracteres especiais, como acentos -->
+<meta charset="UTF-8">
+
+<!-- Título que aparece na aba do navegador -->
+<title>Jogo da Forca</title>
+
+<!-- Importa o arquivo CSS responsável pelo visual da página -->
+<link rel="stylesheet" href="jogo.css">
+<link href='https://fonts.googleapis.com/css?family=VT323' rel='stylesheet' type='text/css'>
+
+<!-- Importa o arquivo JavaScript e executa somente após carregar o HTML -->
+<script src="jogo.js" defer></script>
+
+<!-- Fim do cabeçalho -->
+</head>
+
+<!-- Início do conteúdo visível da página -->
+<body id="jogo">
+  
+
+
+    <!-- Modal Flutuante -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">✕</button>
+            <h2>BEM-VINDO!</h2>
+            <p>Prepare os dedos no teclado e ative o seu modo debug, porque o clássico jogo da forca ganhou um upgrade total no universo da tecnologia! Mergulhe no universo dos devs, onde cada palpite incorreto desenha uma nova parte do boneco na forca e te aproxima do Crash fatal. Desvende os termos de tecnologia e linguagens de programação escondidos antes que a estrutura se complete. Pressione a primeira tecla e mostre que nenhuma falha de código é capaz de vencer a sua lógica!</p>
+        </div>
+    </div>
+
+
+
+<img id="logo2" src="imagens/logo2.png">
+
+<!-- Caixa principal que contém todos os elementos do jogo -->
+<div id="game">
+
+    <!-- Área da esquerda do jogo -->
+    <div id="esquerda">
+         
+        <!-- Imagem inicial da forca -->
+        <img id="forca" src="imagens/img-1.png">        
+    </div>
+
+      <!-- Área da direita do jogo -->
+    <div id="direita">
+
+        <!-- Exibe a dica da palavra -->
+        <p>DICA: <span id="dica"></span></p>
+
+        <!-- Local onde aparece a palavra escondida -->
+        <h2 id="palavra"></h2>
+
+         <!-- Mostra a quantidade de tentativas restantes -->
+        <p>TENTATIVAS: <span id="tentativas"></span></p>
+
+        <!-- TECLADO -->
+        <div id="teclado">
+
+            <!-- Cada botão representa uma letra do alfabeto -->
+            <!-- Ao clicar, chama a função clicar() passando a letra -->
+
+            <button onclick="clicar(this, 'a')">A</button>
+            <button onclick="clicar(this, 'b')">B</button>
+            <button onclick="clicar(this, 'c')">C</button>
+            <button onclick="clicar(this, 'd')">D</button>
+            <button onclick="clicar(this, 'e')">E</button>
+            <button onclick="clicar(this, 'f')">F</button>
+            <button onclick="clicar(this, 'g')">G</button>
+            <button onclick="clicar(this, 'h')">H</button>
+            <button onclick="clicar(this, 'i')">I</button>
+            <button onclick="clicar(this, 'j')">J</button>
+            <button onclick="clicar(this, 'k')">K</button>
+            <button onclick="clicar(this, 'l')">L</button>
+            <button onclick="clicar(this, 'm')">M</button>
+            <button onclick="clicar(this, 'n')">N</button>
+            <button onclick="clicar(this, 'o')">O</button>
+            <button onclick="clicar(this, 'p')">P</button>
+            <button onclick="clicar(this, 'q')">Q</button>
+            <button onclick="clicar(this, 'r')">R</button>
+            <button onclick="clicar(this, 's')">S</button>
+            <button onclick="clicar(this, 't')">T</button>
+            <button onclick="clicar(this, 'u')">U</button>
+            <button onclick="clicar(this, 'v')">V</button>
+            <button onclick="clicar(this, 'w')">W</button>
+            <button onclick="clicar(this, 'x')">X</button>
+            <button onclick="clicar(this, 'y')">Y</button>
+            <button onclick="clicar(this, 'z')">Z</button>
+        </div>
+    </div>
+</div>
+
+<!-- Fim da caixa principal -->
+
+</body>
+<!-- Fim do conteúdo da página -->
+
+</html>
+<!-- Fim do documento HTML -->
